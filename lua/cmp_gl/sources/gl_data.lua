@@ -607,21 +607,21 @@ For the vector commands ( `glTexParameter*v` ), `pname` can also be one of
 
 `glTexParameter` and `glTextureParameter` assign the value or values in params
 to the texture parameter specified as pname. For `glTexParameter`, target
-defines the target texture, either "GL_TEXTURE_1D", "GL_TEXTURE_1D_ARRAY",
-"GL_TEXTURE_2D", "GL_TEXTURE_2D_ARRAY", "GL_TEXTURE_2D_MULTISAMPLE",
-"GL_TEXTURE_2D_MULTISAMPLE_ARRAY", "GL_TEXTURE_3D", "GL_TEXTURE_CUBE_MAP",
-"GL_TEXTURE_CUBE_MAP_ARRAY", or "GL_TEXTURE_RECTANGLE". The following symbols
+defines the target texture, either `GL_TEXTURE_1D`, `GL_TEXTURE_1D_ARRAY`,
+`GL_TEXTURE_2D`, `GL_TEXTURE_2D_ARRAY`, `GL_TEXTURE_2D_MULTISAMPLE`,
+`GL_TEXTURE_2D_MULTISAMPLE_ARRAY`, `GL_TEXTURE_3D`, `GL_TEXTURE_CUBE_MAP`,
+`GL_TEXTURE_CUBE_MAP_ARRAY`, or `GL_TEXTURE_RECTANGLE`. The following symbols
 are accepted in pname:
 
 #### GL_DEPTH_STENCIL_TEXTURE_MODE
 
 Specifies the mode used to read from depth-stencil format textures. params must
-be one of "GL_DEPTH_COMPONENT" or "GL_STENCIL_INDEX". If the depth stencil mode
-is "GL_DEPTH_COMPONENT", then reads from depth-stencil format textures will
+be one of `GL_DEPTH_COMPONENT` or `GL_STENCIL_INDEX`. If the depth stencil mode
+is `GL_DEPTH_COMPONENT`, then reads from depth-stencil format textures will
 return the depth component of the texel in Rt and the stencil component will be
-discarded. If the depth stencil mode is "GL_STENCIL_INDEX" then the stencil
+discarded. If the depth stencil mode is `GL_STENCIL_INDEX` then the stencil
 component is returned in Rt and the depth component is discarded. The initial
-value is "GL_DEPTH_COMPONENT".
+value is `GL_DEPTH_COMPONENT`.
 
 #### GL_TEXTURE_BASE_LEVEL
 
@@ -632,13 +632,13 @@ value. The initial value is 0.
 
 The data in params specifies four values that define the border values that
 should be used for border texels. If a texel is sampled from the border of the
-texture, the values of "GL_TEXTURE_BORDER_COLOR" are interpreted as an RGBA
+texture, the values of `GL_TEXTURE_BORDER_COLOR` are interpreted as an RGBA
 color to match the texture's internal format and substituted for the
 non-existent texel data. If the texture contains depth components, the first
-component of "GL_TEXTURE_BORDER_COLOR" is interpreted as a depth value. The
+component of `GL_TEXTURE_BORDER_COLOR` is interpreted as a depth value. The
 initial value is (0.0,0.0,0.0,0.0).
 
-If the values for "GL_TEXTURE_BORDER_COLOR" are specified with
+If the values for `GL_TEXTURE_BORDER_COLOR` are specified with
 `glTexParameterIiv` or `glTexParameterIuiv`, the values are stored unmodified
 with an internal data type of integer. If specified with `glTexParameteriv`,
 they are converted to floating point with the following equation:
@@ -648,18 +648,18 @@ If specified with `glTexParameterfv`, they are stored unmodified as
 floating-point values.
 
 #### GL_TEXTURE_COMPARE_FUNC
-Specifies the comparison operator used when "GL_TEXTURE_COMPARE_MODE" is set to
-"GL_COMPARE_REF_TO_TEXTURE". Permissible values are:
+Specifies the comparison operator used when `GL_TEXTURE_COMPARE_MODE` is set to
+`GL_COMPARE_REF_TO_TEXTURE`. Permissible values are:
 
 Texture Comparison Function 	Computed result
-- "GL_LEQUAL"  result={ `1.0 if r <= Dₜ`, `0.0 if r > Dₜ` }
-- "GL_GEQUAL" result={ `1.0 if r >= Dₜ`, `0.0 if r < Dₜ` }
-- "GL_LESS" result={ `1.0 if r < Dₜ`, `0.0 if r >= Dₜ` }
-- "GL_GREATER" result={ `1.0 if r > Dₜ`, `0.0 if r <= Dₜ` }
-- "GL_EQUAL" result={ `1.0 if r = Dₜ`, `0.0 if r != Dₜ` }
-- "GL_NOTEQUAL" result={ `1.0 if r != Dₜ`, `0.0 if r = Dₜ` }
-- "GL_ALWAYS" result=1.0
-- "GL_NEVER" result=0.0
+- `GL_LEQUAL`  result={ `1.0 if r <= Dₜ`, `0.0 if r > Dₜ` }
+- `GL_GEQUAL` result={ `1.0 if r >= Dₜ`, `0.0 if r < Dₜ` }
+- `GL_LESS` result={ `1.0 if r < Dₜ`, `0.0 if r >= Dₜ` }
+- `GL_GREATER` result={ `1.0 if r > Dₜ`, `0.0 if r <= Dₜ` }
+- `GL_EQUAL` result={ `1.0 if r = Dₜ`, `0.0 if r != Dₜ` }
+- `GL_NOTEQUAL` result={ `1.0 if r != Dₜ`, `0.0 if r = Dₜ` }
+- `GL_ALWAYS` result=1.0
+- `GL_NEVER` result=0.0
 
 where `r` is the current interpolated texture coordinate, and `Dₜ` is the depth
 texture value sampled from the currently bound depth texture. result is assigned to the red channel.
@@ -669,13 +669,13 @@ Specifies the texture comparison mode for currently bound depth textures. That
 is, a texture whose internal format is "GL*DEPTH_COMPONENT*\*"; see
 `glTexImage2D`. Permissible values are:
 
-- "GL_COMPARE_REF_TO_TEXTURE" Specifies that the interpolated and clamped r
+- `GL_COMPARE_REF_TO_TEXTURE` Specifies that the interpolated and clamped r
   texture coordinate should be compared to the value in the currently bound
-  depth texture. See the discussion of "GL_TEXTURE_COMPARE_FUNC" for details of
+  depth texture. See the discussion of `GL_TEXTURE_COMPARE_FUNC` for details of
   how the comparison is evaluated. The result of the comparison is assigned to
   the red channel.
 
-- "GL_NONE" Specifies that the red channel should be assigned the appropriate
+- `GL_NONE` Specifies that the red channel should be assigned the appropriate
   value from the currently bound depth texture.
 
 #### GL_TEXTURE_LOD_BIAS
@@ -683,7 +683,7 @@ is, a texture whose internal format is "GL*DEPTH_COMPONENT*\*"; see
 parameter for the texture before texture sampling. The specified value is added
 to the shader-supplied bias value (if any) and subsequently clamped into the
 implementation-defined range [−biasₘₐₓ,biasₘₐₓ], where "biasₘₐₓ"
-is the value of the implementation defined constant "GL_MAX_TEXTURE_LOD_BIAS".
+is the value of the implementation defined constant `GL_MAX_TEXTURE_LOD_BIAS`.
 The initial value is 0.0.
 
 #### GL_TEXTURE_MIN_FILTER
@@ -707,53 +707,53 @@ final `1×1` mipmap.
 
 `params` supplies a function for minifying the texture as one of the following:
 
-- "GL_NEAREST" Returns the value of the texture element that is nearest (in
+- `GL_NEAREST` Returns the value of the texture element that is nearest (in
   Manhattan distance) to the specified texture coordinates.
-- "GL_LINEAR" Returns the weighted average of the four texture elements that are
+- `GL_LINEAR` Returns the weighted average of the four texture elements that are
   closest to the specified texture coordinates. These can include items wrapped
   or repeated from other parts of a texture, depending on the values of
-  "GL_TEXTURE_WRAP_S" and "GL_TEXTURE_WRAP_T", and on the exact mapping.
-- "GL_NEAREST_MIPMAP_NEAREST" Chooses the mipmap that most closely matches the
-  size of the pixel being textured and uses the "GL_NEAREST" criterion (the
+  `GL_TEXTURE_WRAP_S` and `GL_TEXTURE_WRAP_T`, and on the exact mapping.
+- `GL_NEAREST_MIPMAP_NEAREST` Chooses the mipmap that most closely matches the
+  size of the pixel being textured and uses the `GL_NEAREST` criterion (the
   texture element closest to the specified texture coordinates) to produce a
   texture value.
-- "GL_LINEAR_MIPMAP_NEAREST" Chooses the mipmap that most closely matches the
-  size of the pixel being textured and uses the "GL_LINEAR" criterion (a
+- `GL_LINEAR_MIPMAP_NEAREST` Chooses the mipmap that most closely matches the
+  size of the pixel being textured and uses the `GL_LINEAR` criterion (a
   weighted average of the four texture elements that are closest to the
   specified texture coordinates) to produce a texture value.
-- "GL_NEAREST_MIPMAP_LINEAR" Chooses the two mipmaps that most closely match the
-  size of the pixel being textured and uses the "GL_NEAREST" criterion (the
+- `GL_NEAREST_MIPMAP_LINEAR` Chooses the two mipmaps that most closely match the
+  size of the pixel being textured and uses the `GL_NEAREST` criterion (the
   texture element closest to the specified texture coordinates ) to produce a
   texture value from each mipmap. The final texture value is a weighted average
   of those two values.
-- "GL_LINEAR_MIPMAP_LINEAR" Chooses the two mipmaps that most closely match the
-  size of the pixel being textured and uses the "GL_LINEAR" criterion (a
+- `GL_LINEAR_MIPMAP_LINEAR` Chooses the two mipmaps that most closely match the
+  size of the pixel being textured and uses the `GL_LINEAR` criterion (a
   weighted average of the texture elements that are closest to the specified
   texture coordinates) to produce a texture value from each mipmap. The final
   texture value is a weighted average of those two values.
 
 As more texture elements are sampled in the minification process, fewer aliasing
-artifacts will be apparent. While the "GL_NEAREST" and "GL_LINEAR" minification
+artifacts will be apparent. While the `GL_NEAREST` and `GL_LINEAR` minification
 functions can be faster than the other four, they sample only one or multiple
 texture elements to determine the texture value of the pixel being rendered and
 can produce moire patterns or ragged transitions. The initial value of
-"GL_TEXTURE_MIN_FILTER" is "GL_NEAREST_MIPMAP_LINEAR".
+`GL_TEXTURE_MIN_FILTER` is `GL_NEAREST_MIPMAP_LINEAR`.
 
 #### GL_TEXTURE_MAG_FILTER
 The texture magnification function is used whenever the level-of-detail function
 used when sampling from the texture determines that the texture should be
-magified. It sets the texture magnification function to either "GL_NEAREST" or
-"GL_LINEAR" (see below). "GL_NEAREST" is generally faster than "GL_LINEAR", but
+magified. It sets the texture magnification function to either `GL_NEAREST` or
+`GL_LINEAR` (see below). `GL_NEAREST` is generally faster than `GL_LINEAR`, but
 it can produce textured images with sharper edges because the transition between
-texture elements is not as smooth. The initial value of "GL_TEXTURE_MAG_FILTER"
-is "GL_LINEAR".
+texture elements is not as smooth. The initial value of `GL_TEXTURE_MAG_FILTER`
+is `GL_LINEAR`.
 
-- "GL_NEAREST" Returns the value of the texture element that is nearest (in
+- `GL_NEAREST` Returns the value of the texture element that is nearest (in
   Manhattan distance) to the specified texture coordinates.
-- "GL_LINEAR" Returns the weighted average of the texture elements that are
+- `GL_LINEAR` Returns the weighted average of the texture elements that are
   closest to the specified texture coordinates. These can include items wrapped
   or repeated from other parts of a texture, depending on the values of
-  "GL_TEXTURE_WRAP_S" and "GL_TEXTURE_WRAP_T", and on the exact mapping.
+  `GL_TEXTURE_WRAP_S` and `GL_TEXTURE_WRAP_T`, and on the exact mapping.
 
 #### GL_TEXTURE_MIN_LOD
 Sets the minimum level-of-detail parameter. This floating-point value limits the
@@ -771,78 +771,78 @@ The initial value is 1000.
 
 #### GL_TEXTURE_SWIZZLE_R
 Sets the swizzle that will be applied to the `r` component of a texel before it is
-returned to the shader. Valid values for param are "GL_RED", "GL_GREEN",
-"GL_BLUE", "GL_ALPHA", "GL_ZERO" and "GL_ONE". If "GL_TEXTURE_SWIZZLE_R" is
-"GL_RED", the value for `r` will be taken from the first channel of the fetched
-texel. If "GL_TEXTURE_SWIZZLE_R" is "GL_GREEN", the value for `r` will be taken
-from the second channel of the fetched texel. If "GL_TEXTURE_SWIZZLE_R" is
-"GL_BLUE", the value for `r` will be taken from the third channel of the fetched
-texel. If "GL_TEXTURE_SWIZZLE_R" is "GL_ALPHA", the value for `r` will be taken
-from the fourth channel of the fetched texel. If "GL_TEXTURE_SWIZZLE_R" is
-"GL_ZERO", the value for `r` will be subtituted with 0.0. If
-"GL_TEXTURE_SWIZZLE_R" is "GL_ONE", the value for `r` will be subtituted with 1.0.
-The initial value is "GL_RED".
+returned to the shader. Valid values for param are `GL_RED`, `GL_GREEN`,
+`GL_BLUE`, `GL_ALPHA`, `GL_ZERO` and `GL_ONE`. If `GL_TEXTURE_SWIZZLE_R` is
+`GL_RED`, the value for `r` will be taken from the first channel of the fetched
+texel. If `GL_TEXTURE_SWIZZLE_R` is `GL_GREEN`, the value for `r` will be taken
+from the second channel of the fetched texel. If `GL_TEXTURE_SWIZZLE_R` is
+`GL_BLUE`, the value for `r` will be taken from the third channel of the fetched
+texel. If `GL_TEXTURE_SWIZZLE_R` is `GL_ALPHA`, the value for `r` will be taken
+from the fourth channel of the fetched texel. If `GL_TEXTURE_SWIZZLE_R` is
+`GL_ZERO`, the value for `r` will be subtituted with 0.0. If
+`GL_TEXTURE_SWIZZLE_R` is `GL_ONE`, the value for `r` will be subtituted with 1.0.
+The initial value is `GL_RED`.
 
 #### GL_TEXTURE_SWIZZLE_G
 Sets the swizzle that will be applied to the `g` component of a texel before it is
 returned to the shader. Valid values for param and their effects are similar to
-those of "GL_TEXTURE_SWIZZLE_R". The initial value is "GL_GREEN".
+those of `GL_TEXTURE_SWIZZLE_R`. The initial value is `GL_GREEN`.
 
 #### GL_TEXTURE_SWIZZLE_B
 Sets the swizzle that will be applied to the b component of a texel before it is
 returned to the shader. Valid values for param and their effects are similar to
-those of "GL_TEXTURE_SWIZZLE_R". The initial value is "GL_BLUE".
+those of `GL_TEXTURE_SWIZZLE_R`. The initial value is `GL_BLUE`.
 
 #### GL_TEXTURE_SWIZZLE_A
 Sets the swizzle that will be applied to the a component of a texel before it is
 returned to the shader. Valid values for param and their effects are similar to
-those of "GL_TEXTURE_SWIZZLE_R". The initial value is "GL_ALPHA".
+those of `GL_TEXTURE_SWIZZLE_R`. The initial value is `GL_ALPHA`.
 
 #### GL_TEXTURE_SWIZZLE_RGBA
 Sets the swizzles that will be applied to the `r`, `g`, `b`, and `a` components of a
 texel before they are returned to the shader. Valid values for params and their
-effects are similar to those of "GL_TEXTURE_SWIZZLE_R", except that all channels
-are specified simultaneously. Setting the value of "GL_TEXTURE_SWIZZLE_RGBA" is
+effects are similar to those of `GL_TEXTURE_SWIZZLE_R`, except that all channels
+are specified simultaneously. Setting the value of `GL_TEXTURE_SWIZZLE_RGBA` is
 equivalent (assuming no errors are generated) to setting the parameters of each
-of "GL_TEXTURE_SWIZZLE_R", "GL_TEXTURE_SWIZZLE_G", "GL_TEXTURE_SWIZZLE_B", and
-"GL_TEXTURE_SWIZZLE_A" successively.
+of `GL_TEXTURE_SWIZZLE_R`, `GL_TEXTURE_SWIZZLE_G`, `GL_TEXTURE_SWIZZLE_B`, and
+`GL_TEXTURE_SWIZZLE_A` successively.
 
 #### GL_TEXTURE_WRAP_S
-Sets the wrap parameter for texture coordinate `s` to either "GL_CLAMP_TO_EDGE",
-"GL_CLAMP_TO_BORDER", "GL_MIRRORED_REPEAT", "GL_REPEAT", or
-"GL_MIRROR_CLAMP_TO_EDGE". "GL_CLAMP_TO_EDGE" causes s coordinates to be clamped
+Sets the wrap parameter for texture coordinate `s` to either `GL_CLAMP_TO_EDGE`,
+`GL_CLAMP_TO_BORDER`, `GL_MIRRORED_REPEAT`, `GL_REPEAT`, or
+`GL_MIRROR_CLAMP_TO_EDGE`. `GL_CLAMP_TO_EDGE` causes s coordinates to be clamped
 to the range `[1/2N,1−(1/2N)]`, where `N` is the size of the texture in the direction of
-clamping. "GL_CLAMP_TO_BORDER" evaluates `s` coordinates in a similar manner to
-"GL_CLAMP_TO_EDGE". However, in cases where clamping would have occurred in
-"GL_CLAMP_TO_EDGE" mode, the fetched texel data is substituted with the values
-specified by "GL_TEXTURE_BORDER_COLOR". "GL_REPEAT" causes the integer part of
+clamping. `GL_CLAMP_TO_BORDER` evaluates `s` coordinates in a similar manner to
+`GL_CLAMP_TO_EDGE`. However, in cases where clamping would have occurred in
+`GL_CLAMP_TO_EDGE` mode, the fetched texel data is substituted with the values
+specified by `GL_TEXTURE_BORDER_COLOR`. `GL_REPEAT` causes the integer part of
 the `s` coordinate to be ignored; the GL uses only the fractional part, thereby
-creating a repeating pattern. "GL_MIRRORED_REPEAT" causes the `s` coordinate to be
+creating a repeating pattern. `GL_MIRRORED_REPEAT` causes the `s` coordinate to be
 set to the fractional part of the texture coordinate if the integer part of `s` is
 even; if the integer part of `s` is odd, then the `s` texture coordinate is set to
 `1−frac(s)`, where `frac(s)` represents the fractional part of `s`.
-"GL_MIRROR_CLAMP_TO_EDGE" causes the `s` coordinate to be repeated as for
-"GL_MIRRORED_REPEAT" for one repetition of the texture, at which point the
-coordinate to be clamped as in "GL_CLAMP_TO_EDGE". Initially,
-"GL_TEXTURE_WRAP_S" is set to "GL_REPEAT".
+`GL_MIRROR_CLAMP_TO_EDGE` causes the `s` coordinate to be repeated as for
+`GL_MIRRORED_REPEAT` for one repetition of the texture, at which point the
+coordinate to be clamped as in `GL_CLAMP_TO_EDGE`. Initially,
+`GL_TEXTURE_WRAP_S` is set to `GL_REPEAT`.
 
 #### GL_TEXTURE_WRAP_T
-Sets the wrap parameter for texture coordinate `t` to either "GL_CLAMP_TO_EDGE",
-"GL_CLAMP_TO_BORDER", "GL_MIRRORED_REPEAT", "GL_REPEAT", or
-"GL_MIRROR_CLAMP_TO_EDGE". See the discussion under "GL_TEXTURE_WRAP_S".
-Initially, "GL_TEXTURE_WRAP_T" is set to "GL_REPEAT".
+Sets the wrap parameter for texture coordinate `t` to either `GL_CLAMP_TO_EDGE`,
+`GL_CLAMP_TO_BORDER`, `GL_MIRRORED_REPEAT`, `GL_REPEAT`, or
+`GL_MIRROR_CLAMP_TO_EDGE`. See the discussion under `GL_TEXTURE_WRAP_S`.
+Initially, `GL_TEXTURE_WRAP_T` is set to `GL_REPEAT`.
 
-"GL_TEXTURE_WRAP_R"
-Sets the wrap parameter for texture coordinate `r` to either "GL_CLAMP_TO_EDGE",
-"GL_CLAMP_TO_BORDER", "GL_MIRRORED_REPEAT", "GL_REPEAT", or
-"GL_MIRROR_CLAMP_TO_EDGE". See the discussion under "GL_TEXTURE_WRAP_S".
-Initially, "GL_TEXTURE_WRAP_R" is set to "GL_REPEAT".
+`GL_TEXTURE_WRAP_R`
+Sets the wrap parameter for texture coordinate `r` to either `GL_CLAMP_TO_EDGE`,
+`GL_CLAMP_TO_BORDER`, `GL_MIRRORED_REPEAT`, `GL_REPEAT`, or
+`GL_MIRROR_CLAMP_TO_EDGE`. See the discussion under `GL_TEXTURE_WRAP_S`.
+Initially, `GL_TEXTURE_WRAP_R` is set to `GL_REPEAT`.
 
 ---
 ### Notes
 
 Suppose that a program attempts to sample from a texture and has set
-"GL_TEXTURE_MIN_FILTER" to one of the functions that requires a mipmap. If
+`GL_TEXTURE_MIN_FILTER` to one of the functions that requires a mipmap. If
 either the dimensions of the texture images currently defined (with previous
 calls to `glTexImage1D`, `glTexImage2D`, `glTexImage3D`, `glCopyTexImage1D`, or
 `glCopyTexImage2D`) do not follow the proper sequence for mipmaps (described
@@ -858,43 +858,43 @@ In 1D textures, linear filtering accesses the two nearest texture elements. In
 specified by calling `glActiveTexture`. `glTextureParameter` specifies the
 texture parameters for the texture object with ID texture.
 
-"GL_DEPTH_STENCIL_TEXTURE_MODE" is available only if the GL version is 4.3 or
+`GL_DEPTH_STENCIL_TEXTURE_MODE` is available only if the GL version is 4.3 or
 greater.
 
-"GL_MIRROR_CLAMP_TO_EDGE" is available only if the GL version is 4.4 or greater.
+`GL_MIRROR_CLAMP_TO_EDGE` is available only if the GL version is 4.4 or greater.
 
 ---
 ### Errors
 
-- "GL_INVALID_ENUM" is generated by `glTexParameter` if target is not one of the
+- `GL_INVALID_ENUM` is generated by `glTexParameter` if target is not one of the
   accepted defined values.
-- "GL_INVALID_ENUM" is generated if pname is not one of the accepted defined
+- `GL_INVALID_ENUM` is generated if pname is not one of the accepted defined
   values.
-- "GL_INVALID_ENUM" is generated if params should have a defined constant value
+- `GL_INVALID_ENUM` is generated if params should have a defined constant value
   (based on the value of pname) and does not.
-- "GL_INVALID_ENUM" is generated if `glTexParameter{if}` or
+- `GL_INVALID_ENUM` is generated if `glTexParameter{if}` or
   `glTextureParameter{if}` is called for a non-scalar parameter (pname
-  "GL_TEXTURE_BORDER_COLOR" or "GL_TEXTURE_SWIZZLE_RGBA").
-- "GL_INVALID_ENUM" is generated if the effective target is either
-  "GL_TEXTURE_2D_MULTISAMPLE" or "GL_TEXTURE_2D_MULTISAMPLE_ARRAY", and pname is
+  `GL_TEXTURE_BORDER_COLOR` or `GL_TEXTURE_SWIZZLE_RGBA`).
+- `GL_INVALID_ENUM` is generated if the effective target is either
+  `GL_TEXTURE_2D_MULTISAMPLE` or `GL_TEXTURE_2D_MULTISAMPLE_ARRAY`, and pname is
   any of the sampler states.
-- "GL_INVALID_ENUM" is generated if the effective target is
-  "GL_TEXTURE_RECTANGLE" and either of pnames "GL_TEXTURE_WRAP_S" or
-  "GL_TEXTURE_WRAP_T" is set to either "GL_MIRROR_CLAMP_TO_EDGE",
-  "GL_MIRRORED_REPEAT" or "GL_REPEAT".
-- "GL_INVALID_ENUM" is generated if the effective target is
-  "GL_TEXTURE_RECTANGLE" and pname "GL_TEXTURE_MIN_FILTER" is set to a value
-  other than "GL_NEAREST" or "GL_LINEAR" (no mipmap filtering is permitted).
-- "GL_INVALID_OPERATION" is generated if the effective target is either
-  "GL_TEXTURE_2D_MULTISAMPLE" or "GL_TEXTURE_2D_MULTISAMPLE_ARRAY", and pname
-  "GL_TEXTURE_BASE_LEVEL" is set to a value other than zero.
-- "GL_INVALID_OPERATION" is generated by `glTextureParameter` if texture is not
+- `GL_INVALID_ENUM` is generated if the effective target is
+  `GL_TEXTURE_RECTANGLE` and either of pnames `GL_TEXTURE_WRAP_S` or
+  `GL_TEXTURE_WRAP_T` is set to either `GL_MIRROR_CLAMP_TO_EDGE`,
+  `GL_MIRRORED_REPEAT` or `GL_REPEAT`.
+- `GL_INVALID_ENUM` is generated if the effective target is
+  `GL_TEXTURE_RECTANGLE` and pname `GL_TEXTURE_MIN_FILTER` is set to a value
+  other than `GL_NEAREST` or `GL_LINEAR` (no mipmap filtering is permitted).
+- `GL_INVALID_OPERATION` is generated if the effective target is either
+  `GL_TEXTURE_2D_MULTISAMPLE` or `GL_TEXTURE_2D_MULTISAMPLE_ARRAY`, and pname
+  `GL_TEXTURE_BASE_LEVEL` is set to a value other than zero.
+- `GL_INVALID_OPERATION` is generated by `glTextureParameter` if texture is not
   the name of an existing texture object.
-- "GL_INVALID_OPERATION" is generated if the effective target is
-  "GL_TEXTURE_RECTANGLE" and pname "GL_TEXTURE_BASE_LEVEL" is set to any value
+- `GL_INVALID_OPERATION` is generated if the effective target is
+  `GL_TEXTURE_RECTANGLE` and pname `GL_TEXTURE_BASE_LEVEL` is set to any value
   other than zero.
-- "GL_INVALID_VALUE" is generated if pname is "GL_TEXTURE_BASE_LEVEL" or
-  "GL_TEXTURE_MAX_LEVEL", and param or params is negative.
+- `GL_INVALID_VALUE` is generated if pname is `GL_TEXTURE_BASE_LEVEL` or
+  `GL_TEXTURE_MAX_LEVEL`, and param or params is negative.
 
 ---
 ### Associated Gets
@@ -7760,25 +7760,25 @@ the shader-visible value of `gl_InstanceID`.
 `glDrawElementsInstancedBaseInstance` is available only if the GL version is 4.2
 or greater.
 
-"GL_LINE_STRIP_ADJACENCY", "GL_LINES_ADJACENCY", "GL_TRIANGLE_STRIP_ADJACENCY"
-and "GL_TRIANGLES_ADJACENCY" are available only if the GL version is 3.2 or
+`GL_LINE_STRIP_ADJACENCY`, `GL_LINES_ADJACENCY`, `GL_TRIANGLE_STRIP_ADJACENCY`
+and `GL_TRIANGLES_ADJACENCY` are available only if the GL version is 3.2 or
 greater.
 
 ---
 
 ### Errors
 
-"GL_INVALID_ENUM" is generated if mode is not one of "GL_POINTS",
-"GL_LINE_STRIP", "GL_LINE_LOOP", "GL_LINES", "GL_TRIANGLE_STRIP",
-"GL_TRIANGLE_FAN", or "GL_TRIANGLES".
+`GL_INVALID_ENUM` is generated if mode is not one of `GL_POINTS`,
+`GL_LINE_STRIP`, `GL_LINE_LOOP`, `GL_LINES`, `GL_TRIANGLE_STRIP`,
+`GL_TRIANGLE_FAN`, or `GL_TRIANGLES`.
 
-"GL_INVALID_VALUE" is generated if count or instancecount is negative.
+`GL_INVALID_VALUE` is generated if count or instancecount is negative.
 
-"GL_INVALID_OPERATION" is generated if a geometry shader is active and mode is
+`GL_INVALID_OPERATION` is generated if a geometry shader is active and mode is
 incompatible with the input primitive type of the geometry shader in the
 currently installed program object.
 
-"GL_INVALID_OPERATION" is generated if a non-zero buffer object name is bound to
+`GL_INVALID_OPERATION` is generated if a non-zero buffer object name is bound to
 an enabled array and the buffer object's data store is currently mapped.
 
 ---
@@ -8330,7 +8330,7 @@ If enabled, dither color components or indices before they are written to the
 color buffer.
 
 #### GL_FRAMEBUFFER_SRGB
-If enabled and the value of "GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING" for the
+If enabled and the value of `GL_FRAMEBUFFER_ATTACHMENT_COLOR_ENCODING` for the
 framebuffer attachment corresponding to the destination buffer is GL_SRGB, the
 R, G, and B destination color values (after conversion from fixed-point to
 floating-point) are considered to be encoded for the sRGB color space and
@@ -8375,8 +8375,8 @@ Enables primitive restarting with a fixed index. If enabled, any one of the
 draw commands which transfers a set of generic attribute array elements to the
 GL will restart the primitive when the index of the vertex is equal to the
 fixed primitive index for the specified index type. The fixed index is equal to
-`2n−1` where `n` is equal to 8 for "GL_UNSIGNED_BYTE", 16 for "GL_UNSIGNED_SHORT" and 32 for
-"GL_UNSIGNED_INT".
+`2n−1` where `n` is equal to 8 for `GL_UNSIGNED_BYTE`, 16 for `GL_UNSIGNED_SHORT` and 32 for
+`GL_UNSIGNED_INT`.
 
 #### GL_RASTERIZER_DISCARD
 If enabled, primitives are discarded after the optional transform feedback
@@ -8395,17 +8395,17 @@ alpha value.
 
 #### GL_SAMPLE_COVERAGE
 If enabled, the fragment's coverage is ANDed with the temporary coverage
-value. If "GL_SAMPLE_COVERAGE_INVERT" is set to "GL_TRUE", invert the coverage
+value. If `GL_SAMPLE_COVERAGE_INVERT` is set to `GL_TRUE`, invert the coverage
 value. See `glSampleCoverage`.
 
 #### GL_SAMPLE_SHADING
 If enabled, the active fragment shader is run once for each covered sample,
 or at fraction of this rate as determined by the current value of
-"GL_MIN_SAMPLE_SHADING_VALUE". See `glMinSampleShading`.
+`GL_MIN_SAMPLE_SHADING_VALUE`. See `glMinSampleShading`.
 
 #### GL_SAMPLE_MASK
 If enabled, the sample coverage mask generated for a fragment during
-rasterization will be ANDed with the value of "GL_SAMPLE_MASK_VALUE" before
+rasterization will be ANDed with the value of `GL_SAMPLE_MASK_VALUE` before
 shading occurs. See `glSampleMaski`.
 
 #### GL_SCISSOR_TEST
@@ -8429,18 +8429,18 @@ clamped to the implementation-dependent point size range.
 
 ---
 ## Errors
-"GL_INVALID_ENUM" is generated if cap is not one of the values listed previously.
+`GL_INVALID_ENUM` is generated if cap is not one of the values listed previously.
 
-"GL_INVALID_VALUE" is generated by `glEnablei` and `glDisablei` if index is greater
+`GL_INVALID_VALUE` is generated by `glEnablei` and `glDisablei` if index is greater
 than or equal to the number of indexed capabilities for cap. Notes
 
-"GL_PRIMITIVE_RESTART" is available only if the GL version is 3.1 or greater.
+`GL_PRIMITIVE_RESTART` is available only if the GL version is 3.1 or greater.
 
-"GL_TEXTURE_CUBE_MAP_SEAMLESS" is available only if the GL version is 3.2 or greater.
+`GL_TEXTURE_CUBE_MAP_SEAMLESS` is available only if the GL version is 3.2 or greater.
 
-"GL_PRIMITIVE_RESTART_FIXED_INDEX" is available only if the GL version is 4.3 or greater.
+`GL_PRIMITIVE_RESTART_FIXED_INDEX` is available only if the GL version is 4.3 or greater.
 
-"GL_DEBUG_OUTPUT" and "GL_DEBUG_OUTPUT_SYNCHRONOUS" are available only if the GL
+`GL_DEBUG_OUTPUT` and `GL_DEBUG_OUTPUT_SYNCHRONOUS` are available only if the GL
 version is 4.3 or greater.
 
 Any token accepted by `glEnable` or `glDisable` is also accepted by `glEnablei` and
