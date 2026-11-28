@@ -23322,8 +23322,8 @@ local signatures = {
     'void glTextureStorage2D(GLuint texture, GLsizei levels, GLenum internalformat, GLsizei width, GLsizei height)',
   },
   {
-    'void glTexStorage2DMultisample(\\n  GLenum target,\\n  GLsizei samples,\\n  GLenum internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLboolean fixedsamplelocations\\n)',
-    'void glTextureStorage2DMultisample(\\n  GLuint texture,\\n  GLsizei samples,\\n  GLenum internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLboolean fixedsamplelocations\\n)',
+    'void glTexStorage2DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLboolean fixedsamplelocations )',
+    'void glTextureStorage2DMultisample(GLuint texture, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLboolean fixedsamplelocations )',
   },
   {
     'void glGetTexParameterfv(GLenum target, GLenum pname, GLfloat * params)',
@@ -23340,23 +23340,23 @@ local signatures = {
     'void glTextureStorage3D(GLuint texture, GLsizei levels, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth)',
   },
   {
-    'void glTexStorage3DMultisample(\\n  GLenum target,\\n  GLsizei samples,\\n  GLenum internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLboolean fixedsamplelocations\\n)',
-    'void glTextureStorage3DMultisample(\\n  GLuint texture,\\n  GLsizei samples,\\n  GLenum internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLboolean fixedsamplelocations\\n)',
+    'void glTexStorage3DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedsamplelocations )',
+    'void glTextureStorage3DMultisample(GLuint texture, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedsamplelocations )',
   },
   {
     'void glTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, const void * pixels)',
     'void glTextureSubImage1D(GLuint texture, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, const void *pixels)',
   },
   {
-    'void glTexSubImage2D(\\n  GLenum target,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLenum format,\\n  GLenum type,\\n  const void * pixels\\n)',
-    'void glTextureSubImage2D(\\n  GLuint texture,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLenum format,\\n  GLenum type,\\n  const void *pixels\\n)',
+    'void glTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, const void * pixels )',
+    'void glTextureSubImage2D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, const void *pixels )',
   },
   {
-    'void glGetTextureSubImage(\\n  GLuint texture,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLint zoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLenum format,\\n  GLenum type,\\n  GLsizei bufSize,\\n  void *pixels\\n)',
+    'void glGetTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, GLsizei bufSize, void *pixels )',
   },
   {
-    'void glTexSubImage3D(\\n  GLenum target,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLint zoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLenum format,\\n  GLenum type,\\n  const void * pixels\\n)',
-    'void glTextureSubImage3D(\\n  GLuint texture,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLint zoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLenum format,\\n  GLenum type,\\n  const void *pixels\\n)',
+    'void glTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, const void * pixels )',
+    'void glTextureSubImage3D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, const void *pixels )',
   },
   {
     'void glGetTransformFeedbacki64_v(GLuint xfb, GLenum pname, GLuint index, GLint64 *param)',
@@ -23365,7 +23365,7 @@ local signatures = {
   },
   { 'void glTextureBarrier(void)' },
   {
-    'void glTextureView(\\n  GLuint texture,\\n  GLenum target,\\n  GLuint origtexture,\\n  GLenum internalformat,\\n  GLuint minlevel,\\n  GLuint numlevels,\\n  GLuint minlayer,\\n  GLuint numlayers\\n)',
+    'void glTextureView(GLuint texture, GLenum target, GLuint origtexture, GLenum internalformat, GLuint minlevel, GLuint numlevels, GLuint minlayer, GLuint numlayers )',
   },
   {
     'void glGetTransformFeedbackVarying(GLuint program, GLuint index, GLsizei bufSize, GLsizei *length, GLsizei *size, GLenum *type, char *name)',
@@ -23455,7 +23455,7 @@ local signatures = {
   },
   { 'void glGenerateMipmap(GLenum target)', 'void glGenerateTextureMipmap(GLuint texture)' },
   {
-    'void glGetProgramResourceiv(\\n  GLuint program,\\n  GLenum programInterface,\\n  GLuint index,\\n  GLsizei propCount,\\n  const GLenum * props,\\n  GLsizei bufSize,\\n  GLsizei * length,\\n  GLint * params\\n)',
+    'void glGetProgramResourceiv(GLuint program, GLenum programInterface, GLuint index, GLsizei propCount, const GLenum * props, GLsizei bufSize, GLsizei * length, GLint * params )',
   },
   {
     'GLuint glGetProgramResourceIndex(GLuint program, GLenum programInterface, const char * name)',
@@ -23545,7 +23545,7 @@ local signatures = {
     'void glDrawElementsInstancedBaseVertex(GLenum mode, GLsizei count, GLenum type, void *indices, GLsizei instancecount, GLint basevertex)',
   },
   {
-    'void glDrawElementsInstancedBaseVertexBaseInstance(\\n  GLenum mode,\\n  GLsizei count,\\n  GLenum type,\\n  void *indices,\\n  GLsizei instancecount,\\n  GLint basevertex,\\n  GLuint baseinstance\\n )',
+    'void glDrawElementsInstancedBaseVertexBaseInstance(GLenum mode, GLsizei count, GLenum type, void *indices, GLsizei instancecount, GLint basevertex, GLuint baseinstance )',
   },
   {
     'void glDrawRangeElements(GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const void * indices)',
@@ -23737,8 +23737,8 @@ local signatures = {
     'void glBlendFuncSeparatei(GLuint buf, GLenum srcRGB, GLenum dstRGB, GLenum srcAlpha, GLenum dstAlpha)',
   },
   {
-    'void glBlitFramebuffer(\\n  GLint srcX0,\\n  GLint srcY0,\\n  GLint srcX1,\\n  GLint srcY1,\\n  GLint dstX0,\\n  GLint dstY0,\\n  GLint dstX1,\\n  GLint dstY1,\\n  GLbitfield mask,\\n  GLenum filter\\n)',
-    'void glBlitNamedFramebuffer(\\n  GLuint readFramebuffer,\\n  GLuint drawFramebuffer,\\n  GLint srcX0,\\n  GLint srcY0,\\n  GLint srcX1,\\n  GLint srcY1,\\n  GLint dstX0,\\n  GLint dstY0,\\n  GLint dstX1,\\n  GLint dstY1,\\n  GLbitfield mask,\\n  GLenum filter\\n)',
+    'void glBlitFramebuffer(GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter )',
+    'void glBlitNamedFramebuffer(GLuint readFramebuffer, GLuint drawFramebuffer, GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter )',
   },
   {
     'void glBufferData(GLenum target, GLsizeiptr size, const void * data, GLenum usage)',
@@ -23765,7 +23765,7 @@ local signatures = {
     'GLenum glCheckNamedFramebufferStatus(GLuint framebuffer, GLenum target)',
   },
   {
-    'void glInvalidateNamedFramebufferSubData(\\n  GLuint framebuffer,\\n  GLsizei numAttachments,\\n  const GLenum *attachments,\\n  GLint x,\\n  GLint y,\\n  GLsizei width,\\n  GLsizei height\\n)',
+    'void glInvalidateNamedFramebufferSubData(GLuint framebuffer, GLsizei numAttachments, const GLenum *attachments, GLint x, GLint y, GLsizei width, GLsizei height )',
     'void glInvalidateSubFramebuffer(GLenum target, GLsizei numAttachments, const GLenum * attachments, GLint x, GLint y, GLint width, GLint height)',
   },
   { 'void glClampColor(GLenum target, GLenum clamp)' },
@@ -23806,7 +23806,7 @@ local signatures = {
     'void glClearTexImage(GLuint texture, GLint level, GLenum format, GLenum type, const void * data)',
   },
   {
-    'void glClearTexSubImage(\\n  GLuint texture,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLint zoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLenum format,\\n  GLenum type,\\n  const void * data\\n)',
+    'void glClearTexSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, const void * data )',
   },
   { 'GLenum glClientWaitSync(GLsync sync, GLbitfield flags, GLuint64 timeout)' },
   { 'void glClipControl(GLenum origin, GLenum depth)' },
@@ -23819,29 +23819,29 @@ local signatures = {
     'void glCompressedTexImage1D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLint border, GLsizei imageSize, const void * data)',
   },
   {
-    'void glCompressedTexImage2D(\\n  GLenum target,\\n  GLint level,\\n  GLenum internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLint border,\\n  GLsizei imageSize,\\n  const void * data\\n)',
+    'void glCompressedTexImage2D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, const void * data )',
   },
   {
-    'void glCompressedTexImage3D(\\n  GLenum target,\\n  GLint level,\\n  GLenum internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLint border,\\n  GLsizei imageSize,\\n  const void * data\\n)',
+    'void glCompressedTexImage3D(GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, const void * data )',
   },
   {
     'void glCompressedTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLsizei imageSize, const void * data)',
     'void glCompressedTextureSubImage1D(GLuint texture, GLint level, GLint xoffset, GLsizei width, GLenum format, GLsizei imageSize, const void *data)',
   },
   {
-    'void glCompressedTexSubImage2D(\\n  GLenum target,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLenum format,\\n  GLsizei imageSize,\\n  const void * data\\n)',
-    'void glCompressedTextureSubImage2D(\\n  GLuint texture,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLenum format,\\n  GLsizei imageSize,\\n  const void *data\\n)',
+    'void glCompressedTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei imageSize, const void * data )',
+    'void glCompressedTextureSubImage2D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei imageSize, const void *data )',
   },
   {
-    'void glCompressedTexSubImage3D(\\n  GLenum target,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLint zoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLenum format,\\n  GLsizei imageSize,\\n  const void * data\\n)',
-    'void glCompressedTextureSubImage3D(\\n  GLuint texture,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLint zoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLenum format,\\n  GLsizei imageSize,\\n  const void *data\\n)',
+    'void glCompressedTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, const void * data )',
+    'void glCompressedTextureSubImage3D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, const void *data )',
   },
   {
     'void glCopyBufferSubData(GLenum readTarget, GLenum writeTarget, GLintptr readOffset, GLintptr writeOffset, GLsizeiptr size)',
     'void glCopyNamedBufferSubData(GLuint readBuffer, GLuint writeBuffer, GLintptr readOffset, GLintptr writeOffset, GLsizeiptr size)',
   },
   {
-    'void glCopyImageSubData(\\n  GLuint srcName,\\n  GLenum srcTarget,\\n  GLint srcLevel,\\n  GLint srcX,\\n  GLint srcY,\\n  GLint srcZ,\\n  GLuint dstName,\\n  GLenum dstTarget,\\n  GLint dstLevel,\\n  GLint dstX,\\n  GLint dstY,\\n  GLint dstZ,\\n  GLsizei srcWidth,\\n  GLsizei srcHeight,\\n  GLsizei srcDepth\\n)',
+    'void glCopyImageSubData(GLuint srcName, GLenum srcTarget, GLint srcLevel, GLint srcX, GLint srcY, GLint srcZ, GLuint dstName, GLenum dstTarget, GLint dstLevel, GLint dstX, GLint dstY, GLint dstZ, GLsizei srcWidth, GLsizei srcHeight, GLsizei srcDepth )',
   },
   {
     'void glCopyTexImage1D(GLenum target, GLint level, GLenum internalformat, GLint x, GLint y, GLsizei width, GLint border)',
@@ -23859,7 +23859,7 @@ local signatures = {
   },
   {
     'void glCopyTexSubImage3D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLint x, GLint y, GLsizei width, GLsizei height)',
-    'void glCopyTextureSubImage3D(\\n  GLuint texture,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLint zoffset,\\n  GLint x,\\n  GLint y,\\n  GLsizei width,\\n  GLsizei height\\n)',
+    'void glCopyTextureSubImage3D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLint x, GLint y, GLsizei width, GLsizei height )',
   },
   { 'void glCreateBuffers(GLsizei n, GLuint *buffers)' },
   { 'void glCreateFramebuffers(GLsizei n, GLuint *framebuffers)' },
@@ -23900,7 +23900,7 @@ local signatures = {
     'void glUniformBlockBinding(GLuint program, GLuint uniformBlockIndex, GLuint uniformBlockBinding)',
   },
   {
-    'void glTexImage3DMultisample(\\n  GLenum target,\\n  GLsizei samples,\\n  GLenum internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLboolean fixedsamplelocations\\n)',
+    'void glTexImage3DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedsamplelocations )',
   },
   {
     'void glTexImage2DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLboolean fixedsamplelocations)',
@@ -23909,10 +23909,10 @@ local signatures = {
     'void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, const void * data)',
   },
   {
-    'void glTexImage2D(\\n  GLenum target,\\n  GLint level,\\n  GLint internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLint border,\\n  GLenum format,\\n  GLenum type,\\n  const void * data\\n)',
+    'void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, const void * data )',
   },
   {
-    'void glTexImage3D(\\n  GLenum target,\\n  GLint level,\\n  GLint internalformat,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLint border,\\n  GLenum format,\\n  GLenum type,\\n  const void * data\\n)',
+    'void glTexImage3D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLenum format, GLenum type, const void * data )',
   },
   { 'void glDepthFunc(GLenum func)' },
   {
@@ -24016,7 +24016,7 @@ local signatures = {
     'void glMemoryBarrier(GLbitfield barriers)',
   },
   {
-    'GLuint glGetDebugMessageLog(\\n  GLuint count,\\n  GLsizei bufSize,\\n  GLenum *sources,\\n  GLenum *types,\\n  GLuint *ids,\\n  GLenum *severities,\\n  GLsizei *lengths,\\n  GLchar *messageLog\\n)',
+    'GLuint glGetDebugMessageLog(GLuint count, GLsizei bufSize, GLenum *sources, GLenum *types, GLuint *ids, GLenum *severities, GLsizei *lengths, GLchar *messageLog )',
   },
   { 'void glScissor(GLint x, GLint y, GLsizei width, GLsizei height)' },
   { 'void glMinSampleShading(GLfloat value)' },
@@ -24033,7 +24033,7 @@ local signatures = {
   },
   { 'void glDispatchCompute(GLuint num_groups_x, GLuint num_groups_y, GLuint num_groups_z)' },
   {
-    'void glMultiDrawElementsBaseVertex(\\n  GLenum mode,\\n  const GLsizei *count,\\n  GLenum type,\\n  const void * const *indices,\\n  GLsizei drawcount,\\n  const GLint *basevertex\\n)',
+    'void glMultiDrawElementsBaseVertex(GLenum mode, const GLsizei *count, GLenum type, const void * const *indices, GLsizei drawcount, const GLint *basevertex )',
   },
   { 'void glDrawArrays(GLenum mode, GLint first, GLsizei count)' },
   {
@@ -24072,7 +24072,7 @@ local signatures = {
   { 'void glDeleteShader(GLuint shader)' },
   { 'GLenum glGetError(void)' },
   {
-    'void glGetCompressedTextureSubImage(\\n  GLuint texture,\\n  GLint level,\\n  GLint xoffset,\\n  GLint yoffset,\\n  GLint zoffset,\\n  GLsizei width,\\n  GLsizei height,\\n  GLsizei depth,\\n  GLsizei bufSize,\\n  void *pixels\\n)',
+    'void glGetCompressedTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLsizei bufSize, void *pixels )',
   },
   { 'void glPointSize(GLfloat size)' },
   { 'void glPolygonMode(GLenum face, GLenum mode)' },
