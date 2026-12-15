@@ -142,17 +142,6 @@ end, {
   {
     documentation = {
       kind = 'markdown',
-      value = docs[1],
-    },
-    dup = 0,
-    kind = lsp_func,
-    label = 'glUniformMatrix2fv',
-    signature = 'glUniformMatrix2',
-    insertText = insert.glUniformMatrix2fv,
-  },
-  {
-    documentation = {
-      kind = 'markdown',
       value = docs[7],
     },
     dup = 0,
@@ -167,9 +156,196 @@ end, {
     },
     dup = 0,
     kind = lsp_func,
+    label = 'glUniformMatrix2fv',
+    signature = 'glUniformMatrix2',
+    insertText = insert.glUniformMatrix2fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
     label = 'glUniformMatrix3fv',
     signature = 'glUniformMatrix3',
     insertText = insert.glUniformMatrix3fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix4x3fv',
+    signature = 'glUniformMatrix4',
+    insertText = insert.glUniformMatrix4x3fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix3x4fv',
+    signature = 'glUniformMatrix3',
+    insertText = insert.glUniformMatrix3x4fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix4x2fv',
+    signature = 'glUniformMatrix4',
+    insertText = insert.glUniformMatrix4x2fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix2x4fv',
+    signature = 'glUniformMatrix2',
+    insertText = insert.glUniformMatrix2x4fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix3x2fv',
+    signature = 'glUniformMatrix3',
+    insertText = insert.glUniformMatrix3x2fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix2x3fv',
+    signature = 'glUniformMatrix2',
+    insertText = insert.glUniformMatrix2x3fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix4fv',
+    signature = 'glUniformMatrix4',
+    insertText = insert.glUniformMatrix4fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix2dv',
+    signature = 'glUniformMatrix2',
+    insertText = insert.glUniformMatrix2dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix3dv',
+    signature = 'glUniformMatrix3',
+    insertText = insert.glUniformMatrix3dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix4x3dv',
+    signature = 'glUniformMatrix4',
+    insertText = insert.glUniformMatrix4x3dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix3x4dv',
+    signature = 'glUniformMatrix3',
+    insertText = insert.glUniformMatrix3x4dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix4x2dv',
+    signature = 'glUniformMatrix4',
+    insertText = insert.glUniformMatrix4x2dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix2x4dv',
+    signature = 'glUniformMatrix2',
+    insertText = insert.glUniformMatrix2x4dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix3x2dv',
+    signature = 'glUniformMatrix3',
+    insertText = insert.glUniformMatrix3x2dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix2x3dv',
+    signature = 'glUniformMatrix2',
+    insertText = insert.glUniformMatrix2x3dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniformMatrix4dv',
+    signature = 'glUniformMatrix4',
+    insertText = insert.glUniformMatrix4dv,
   },
   {
     documentation = {
@@ -635,6 +811,17 @@ end, {
   {
     documentation = {
       kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniform1d',
+    signature = 'glUniform1',
+    insertText = insert.glUniform1d,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
       value = docs[26],
     },
     dup = 0,
@@ -652,6 +839,17 @@ end, {
     label = 'glUniform2f',
     signature = 'glUniform2',
     insertText = insert.glUniform2f,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniform2d',
+    signature = 'glUniform2',
+    insertText = insert.glUniform2d,
   },
   {
     documentation = {
@@ -677,6 +875,17 @@ end, {
   {
     documentation = {
       kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniform3d',
+    signature = 'glUniform3',
+    insertText = insert.glUniform3d,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
       value = docs[26],
     },
     dup = 0,
@@ -694,6 +903,17 @@ end, {
     label = 'glUniform4f',
     signature = 'glUniform4',
     insertText = insert.glUniform4f,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniform4d',
+    signature = 'glUniform4',
+    insertText = insert.glUniform4d,
   },
   {
     documentation = {
@@ -4123,83 +4343,6 @@ end, {
   {
     documentation = {
       kind = 'markdown',
-      value = docs[1],
-    },
-    dup = 0,
-    kind = lsp_func,
-    label = 'glUniformMatrix4x3fv',
-    signature = 'glUniformMatrix4',
-    insertText = insert.glUniformMatrix4x3fv,
-  },
-  {
-    documentation = {
-      kind = 'markdown',
-      value = docs[1],
-    },
-    dup = 0,
-    kind = lsp_func,
-    label = 'glUniformMatrix3x4fv',
-    signature = 'glUniformMatrix3',
-    insertText = insert.glUniformMatrix3x4fv,
-  },
-  {
-    documentation = {
-      kind = 'markdown',
-      value = docs[1],
-    },
-    dup = 0,
-    kind = lsp_func,
-    label = 'glUniformMatrix4x2fv',
-    signature = 'glUniformMatrix4',
-    insertText = insert.glUniformMatrix4x2fv,
-  },
-  {
-    documentation = {
-      kind = 'markdown',
-      value = docs[1],
-    },
-    dup = 0,
-    kind = lsp_func,
-    label = 'glUniformMatrix2x4fv',
-    signature = 'glUniformMatrix2',
-    insertText = insert.glUniformMatrix2x4fv,
-  },
-  {
-    documentation = {
-      kind = 'markdown',
-      value = docs[1],
-    },
-    dup = 0,
-    kind = lsp_func,
-    label = 'glUniformMatrix3x2fv',
-    signature = 'glUniformMatrix3',
-    insertText = insert.glUniformMatrix3x2fv,
-  },
-  {
-    documentation = {
-      kind = 'markdown',
-      value = docs[1],
-    },
-    dup = 0,
-    kind = lsp_func,
-    label = 'glUniformMatrix2x3fv',
-    signature = 'glUniformMatrix2',
-    insertText = insert.glUniformMatrix2x3fv,
-  },
-  {
-    documentation = {
-      kind = 'markdown',
-      value = docs[1],
-    },
-    dup = 0,
-    kind = lsp_func,
-    label = 'glUniformMatrix4fv',
-    signature = 'glUniformMatrix4',
-    insertText = insert.glUniformMatrix4fv,
-  },
-  {
-    documentation = {
-      kind = 'markdown',
       value = docs[9],
     },
     dup = 0,
@@ -6084,6 +6227,17 @@ end, {
   {
     documentation = {
       kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniform1dv',
+    signature = 'glUniform1',
+    insertText = insert.glUniform1dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
       value = docs[323],
     },
     dup = 0,
@@ -6101,6 +6255,17 @@ end, {
     label = 'glUniform2fv',
     signature = 'glUniform2',
     insertText = insert.glUniform2fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniform2dv',
+    signature = 'glUniform2',
+    insertText = insert.glUniform2dv,
   },
   {
     documentation = {
@@ -6126,6 +6291,17 @@ end, {
   {
     documentation = {
       kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniform3dv',
+    signature = 'glUniform3',
+    insertText = insert.glUniform3dv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
       value = docs[323],
     },
     dup = 0,
@@ -6143,6 +6319,17 @@ end, {
     label = 'glUniform4fv',
     signature = 'glUniform4',
     insertText = insert.glUniform4fv,
+  },
+  {
+    documentation = {
+      kind = 'markdown',
+      value = docs[1],
+    },
+    dup = 0,
+    kind = lsp_func,
+    label = 'glUniform4dv',
+    signature = 'glUniform4',
+    insertText = insert.glUniform4dv,
   },
   {
     documentation = {
