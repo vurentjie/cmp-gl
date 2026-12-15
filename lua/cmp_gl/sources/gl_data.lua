@@ -26,11 +26,12 @@ the uniform variable to be modified is specified by `location`, which should be 
 by glGetUniformLocation. `glUniform` operates on the program object that was made part of
 current state by calling glUseProgram.
 
-The commands `glUniform{1|2|3|4}{f|i|ui}` are used to change the value of the uniform variable
+The commands `glUniform{1|2|3|4}{f|d|i|ui}` are used to change the value of the uniform variable
 specified by `location` using the values passed as arguments. The number specified in the command
 should match the number of components in the data type of the specified uniform variable (e.g., `1`
-for float, int, unsigned int, bool ; `2` for vec2, ivec2, uvec2, bvec2, etc.). The
-suffix `f` indicates that floating-point values are being passed; the suffix `i` indicates that
+for float, double, int, unsigned int, bool ; `2` for vec2, dvec2, ivec2, uvec2, bvec2, etc.). The
+suffix `f` indicates that floating-point values are being passed; the suffix `d` indicates that
+double-precision floating-point values are being passed; the suffix `i` indicates that
 integer values are being passed; the suffix `ui` indicates that unsigned integer values are being
 passed, and this type should also match the data type of the specified uniform variable. The `i`
 variants of this function should be used to provide values for uniform variables defined as int,
@@ -40,14 +41,15 @@ of these. The `f` variants should be used to provide values for uniform variable
 vec2, vec3, vec4, or arrays of these. Either the `i`, `ui` or `f` variants may be used
 to provide values for uniform variables of type bool, bvec2, bvec3, bvec4, or arrays of
 these. The uniform variable will be set to false if the input value is 0 or 0.0f, and it will be
-set to true otherwise.
+set to true otherwise. The `d` variants should be used to provide double-precision floats (GLdouble)
+for uniforms that are double, dvec2, dvec3, dvec4 or arrays of these.
 
 All active uniform variables defined in a program object are initialized to 0 when the program
 object is linked successfully. They retain the values assigned to them by a call to `glUniform `
 until the next successful link operation occurs on the program object, when they are once again
 initialized to 0.
 
-The commands `glUniform{1|2|3|4}{f|i|ui}v` can be used to modify a single uniform variable or a
+The commands `glUniform{1|2|3|4}{f|d|i|ui}v` can be used to modify a single uniform variable or a
 uniform variable array. These commands pass a count and a pointer to the values to be loaded into a
 uniform variable or a uniform variable array. A count of 1 should be used if modifying the value of
 a single uniform variable, and a count of 1 or greater can be used to modify an entire array or part
@@ -56,16 +58,16 @@ array, elements m + n - 1 in the array will be replaced with the new values. If 
 1 is larger than the size of the uniform variable array, values for all array elements beyond the
 end of the array will be ignored. The number specified in the name of the command indicates the
 number of components for each element in `value`, and it should match the number of components in
-the data type of the specified uniform variable (e.g., `1` for float, int, bool; `2` for vec2,
-ivec2, bvec2, etc.). The data type specified in the name of the command must match the data type for
-the specified uniform variable as described previously for `glUniform{1|2|3|4}{f|i|ui}`.
+the data type of the specified uniform variable (e.g., `1` for float, double, int, bool; `2` for vec2,
+ivec2, bvec2, dvec2, etc.). The data type specified in the name of the command must match the data type for
+the specified uniform variable as described previously for `glUniform{1|2|3|4}{f|d|i|ui}`.
 
 For uniform variable arrays, each element of the array is considered to be of the type indicated in
 the name of the command (e.g., `glUniform3f` or `glUniform3fv` can be used to load a uniform
 variable array of type vec3). The number of elements of the uniform variable array to be modified is
 specified by `count`
 
-The commands `glUniformMatrix{2|3|4|2x3|3x2|2x4|4x2|3x4|4x3}fv` are used to modify a matrix or an
+The commands `glUniformMatrix{2|3|4|2x3|3x2|2x4|4x2|3x4|4x3}{f|d}v` are used to modify a matrix or an
 array of matrices. The numbers in the command name are interpreted as the dimensionality of the
 matrix. The number `2` indicates a 2 × 2 matrix (i.e., 4 values), the number `3` indicates a 3
 × 3 matrix (i.e., 9 values), and the number `4` indicates a 4 × 4 matrix (i.e., 16 values).
@@ -149,6 +151,12 @@ glGetUniformLocation with the handle of a program object and the name of a unifo
 `glUniformMatrix2x3fv` `glUniformMatrix2x4fv` `glUniformMatrix3fv` `glUniformMatrix3x2fv`
 `glUniformMatrix3x4fv` `glUniformMatrix4fv` `glUniformMatrix4x2fv` `glUniformMatrix4x3fv`
 
+Double-precision variants:
+`glUniform1d` `glUniform1dv` `glUniform2d` `glUniform2dv`
+`glUniform3d` `glUniform3dv` `glUniform4d` `glUniform4dv`
+`glUniformMatrix2dv` `glUniformMatrix2x3dv` `glUniformMatrix2x4dv`
+`glUniformMatrix3dv` `glUniformMatrix3x2dv` `glUniformMatrix3x4dv`
+`glUniformMatrix4dv` `glUniformMatrix4x2dv` `glUniformMatrix4x3dv`
 ---
 ### See Also
 glLinkProgram, glUseProgram
@@ -158,6 +166,7 @@ glLinkProgram, glUseProgram
 Copyright 2003-2005 3Dlabs Inc. Ltd. Copyright 2010-2014 Khronos Group. This material may be
 distributed subject to the terms and conditions set forth in the Open Publication License, v 1.0, 8
 June 1999. https://opencontent.org/openpub/.
+* Updated from original to include the GLdouble variants that were not documented.
 ]],
   [[Retrieve the range and precision for numeric formats supported by the shader compiler
 
@@ -23228,6 +23237,8 @@ local signatures = {
     glUniform1 = {
       'void glUniform1f(GLint location, GLfloat v0)',
       'void glUniform1fv(GLint location, GLsizei count, const GLfloat *value)',
+      'void glUniform1d(GLint location, GLdouble v0)',
+      'void glUniform1dv(GLint location, GLsizei count, const GLdouble *value)',
       'void glUniform1i(GLint location, GLint v0)',
       'void glUniform1iv(GLint location, GLsizei count, const GLint *value)',
       'void glUniform1ui(GLint location, GLuint v0)',
@@ -23236,6 +23247,8 @@ local signatures = {
     glUniform2 = {
       'void glUniform2f(GLint location, GLfloat v0, GLfloat v1)',
       'void glUniform2fv(GLint location, GLsizei count, const GLfloat *value)',
+      'void glUniform2d(GLint location, GLdouble v0, GLdouble v1)',
+      'void glUniform2dv(GLint location, GLsizei count, const GLdouble *value)',
       'void glUniform2i(GLint location, GLint v0, GLint v1)',
       'void glUniform2iv(GLint location, GLsizei count, const GLint *value)',
       'void glUniform2ui(GLint location, GLuint v0, GLuint v1)',
@@ -23244,6 +23257,8 @@ local signatures = {
     glUniform3 = {
       'void glUniform3f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2)',
       'void glUniform3fv(GLint location, GLsizei count, const GLfloat *value)',
+      'void glUniform3d(GLint location, GLdouble v0, GLdouble v1, GLdouble v2)',
+      'void glUniform3dv(GLint location, GLsizei count, const GLdouble *value)',
       'void glUniform3i(GLint location, GLint v0, GLint v1, GLint v2)',
       'void glUniform3iv(GLint location, GLsizei count, const GLint *value)',
       'void glUniform3ui(GLint location, GLuint v0, GLuint v1, GLuint v2)',
@@ -23252,6 +23267,8 @@ local signatures = {
     glUniform4 = {
       'void glUniform4f(GLint location, GLfloat v0, GLfloat v1, GLfloat v2, GLfloat v3)',
       'void glUniform4fv(GLint location, GLsizei count, const GLfloat *value)',
+      'void glUniform4d(GLint location, GLdouble v0, GLdouble v1, GLdouble v2, GLdouble v3)',
+      'void glUniform4dv(GLint location, GLsizei count, const GLdouble *value)',
       'void glUniform4i(GLint location, GLint v0, GLint v1, GLint v2, GLint v3)',
       'void glUniform4iv(GLint location, GLsizei count, const GLint *value)',
       'void glUniform4ui(GLint location, GLuint v0, GLuint v1, GLuint v2, GLuint v3)',
@@ -23261,16 +23278,25 @@ local signatures = {
       'void glUniformMatrix2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
       'void glUniformMatrix2x3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
       'void glUniformMatrix2x4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
+      'void glUniformMatrix2dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
+      'void glUniformMatrix2x3dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
+      'void glUniformMatrix2x4dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
     },
     glUniformMatrix3 = {
       'void glUniformMatrix3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
       'void glUniformMatrix3x2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
       'void glUniformMatrix3x4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
+      'void glUniformMatrix3dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
+      'void glUniformMatrix3x2dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
+      'void glUniformMatrix3x4dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
     },
     glUniformMatrix4 = {
       'void glUniformMatrix4fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
       'void glUniformMatrix4x2fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
       'void glUniformMatrix4x3fv(GLint location, GLsizei count, GLboolean transpose, const GLfloat *value)',
+      'void glUniformMatrix4dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
+      'void glUniformMatrix4x2dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
+      'void glUniformMatrix4x3dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value)',
     },
   },
   {
@@ -24642,24 +24668,32 @@ local insert = {
   glTransformFeedbackVaryings = 'glTransformFeedbackVaryings(program, count, varyings, bufferMode)',
   glUniform1f = 'glUniform1f(location, v0)',
   glUniform1fv = 'glUniform1fv(location, count, value)',
+  glUniform1d = 'glUniform1d(location, v0)',
+  glUniform1dv = 'glUniform1dv(location, count, value)',
   glUniform1i = 'glUniform1i(location, v0)',
   glUniform1iv = 'glUniform1iv(location, count, value)',
   glUniform1ui = 'glUniform1ui(location, v0)',
   glUniform1uiv = 'glUniform1uiv(location, count, value)',
   glUniform2f = 'glUniform2f(location, v0, v1)',
   glUniform2fv = 'glUniform2fv(location, count, value)',
+  glUniform2d = 'glUniform2d(location, v0, v1)',
+  glUniform2dv = 'glUniform2dv(location, count, value)',
   glUniform2i = 'glUniform2i(location, v0, v1)',
   glUniform2iv = 'glUniform2iv(location, count, value)',
   glUniform2ui = 'glUniform2ui(location, v0, v1)',
   glUniform2uiv = 'glUniform2uiv(location, count, value)',
   glUniform3f = 'glUniform3f(location, v0, v1, v2)',
   glUniform3fv = 'glUniform3fv(location, count, value)',
+  glUniform3d = 'glUniform3d(location, v0, v1, v2)',
+  glUniform3dv = 'glUniform3dv(location, count, value)',
   glUniform3i = 'glUniform3i(location, v0, v1, v2)',
   glUniform3iv = 'glUniform3iv(location, count, value)',
   glUniform3ui = 'glUniform3ui(location, v0, v1, v2)',
   glUniform3uiv = 'glUniform3uiv(location, count, value)',
   glUniform4f = 'glUniform4f(location, v0, v1, v2, v3)',
   glUniform4fv = 'glUniform4fv(location, count, value)',
+  glUniform4d = 'glUniform4d(location, v0, v1, v2, v3)',
+  glUniform4dv = 'glUniform4dv(location, count, value)',
   glUniform4i = 'glUniform4i(location, v0, v1, v2, v3)',
   glUniform4iv = 'glUniform4iv(location, count, value)',
   glUniform4ui = 'glUniform4ui(location, v0, v1, v2, v3)',
@@ -24674,6 +24708,15 @@ local insert = {
   glUniformMatrix4fv = 'glUniformMatrix4fv(location, count, transpose, value)',
   glUniformMatrix4x2fv = 'glUniformMatrix4x2fv(location, count, transpose, value)',
   glUniformMatrix4x3fv = 'glUniformMatrix4x3fv(location, count, transpose, value)',
+  glUniformMatrix2dv = 'glUniformMatrix2dv(location, count, transpose, value)',
+  glUniformMatrix2x3dv = 'glUniformMatrix2x3dv(location, count, transpose, value)',
+  glUniformMatrix2x4dv = 'glUniformMatrix2x4dv(location, count, transpose, value)',
+  glUniformMatrix3dv = 'glUniformMatrix3dv(location, count, transpose, value)',
+  glUniformMatrix3x2dv = 'glUniformMatrix3x2dv(location, count, transpose, value)',
+  glUniformMatrix3x4dv = 'glUniformMatrix3x4dv(location, count, transpose, value)',
+  glUniformMatrix4dv = 'glUniformMatrix4dv(location, count, transpose, value)',
+  glUniformMatrix4x2dv = 'glUniformMatrix4x2dv(location, count, transpose, value)',
+  glUniformMatrix4x3dv = 'glUniformMatrix4x3dv(location, count, transpose, value)',
   glUniformSubroutinesuiv = 'glUniformSubroutinesuiv(shadertype, count, indices)',
   glUnmapBuffer = 'glUnmapBuffer(target)',
   glUnmapNamedBuffer = 'glUnmapNamedBuffer(buffer)',
